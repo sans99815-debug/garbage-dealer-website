@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --gd-black: #0d1a0d;
+  --gd-surface: #121f12;
+  --gd-card: #1a2e1a;
+  --gd-green: #4CAF50;
+  --gd-green-light: #66BB6A;
+  --gd-green-dark: #388E3C;
+  --gd-text: #ffffff;
+  --gd-muted: #a5c9a5;
+  --gd-dim: #6a9a6a;
+  --gd-border: rgba(76,175,80,0.2);
+  --gd-border-active: rgba(76,175,80,0.6);
+  --gd-warning: #FFA726;
+  --gd-danger: #EF5350;
+  --gd-warning-bg: rgba(255,167,38,0.1);
+  --gd-warning-border: rgba(255,167,38,0.3);
+  --gd-danger-bg: rgba(239,83,80,0.08);
+  --gd-danger-border: rgba(239,83,80,0.3);
+}
+
+@theme inline {
+  --color-gd-black: var(--gd-black);
+  --color-gd-surface: var(--gd-surface);
+  --color-gd-card: var(--gd-card);
+  --color-gd-green: var(--gd-green);
+  --color-gd-green-light: var(--gd-green-light);
+  --color-gd-green-dark: var(--gd-green-dark);
+  --color-gd-text: var(--gd-text);
+  --color-gd-muted: var(--gd-muted);
+  --color-gd-dim: var(--gd-dim);
+  --color-gd-warning: var(--gd-warning);
+  --color-gd-danger: var(--gd-danger);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--gd-black);
+  color: var(--gd-text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Checkmark SVG animation for confirmation */
+@keyframes drawCheck {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.check-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawCheck 0.6s ease forwards 0.3s;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.check-wrap {
+  animation: scaleIn 0.4s ease forwards;
+}
+
+/* Phone input no spinner */
+input[type="tel"]::-webkit-outer-spin-button,
+input[type="tel"]::-webkit-inner-spin-button { -webkit-appearance: none; }
